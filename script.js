@@ -299,13 +299,25 @@ function buildWhatsAppLink() {
   const dateVal = $("pickupDate").value; // format YYYY-MM-DD
   const [y, m, d] = dateVal.split("-");
   const dateStr = d + "/" + m + "/" + y;
+  const timeInput = $("pickupTime");
+  const timeVal = timeInput && timeInput.value ? timeInput.value : "";
   const nameVal = $("custName").value.trim() || "-";
 
   let lines = "Assalamualaikum, saya " + nameVal + " nak order:\n";
   Object.entries(cart).forEach(([id, grams]) => {
-    lines += "- " + PRODUCT_NAMES[id].bm + " " + formatWeight(grams) + "\n";
+    // kuantiti + berat, contoh: "Cili Padi Siam: 2 x 100 g (200 g)"
+    const step = CONFIG.perGram;
+    const qty = grams / step;
+    const qtyStr = Number.isInteger(qty)
+      ? qty + " x " + formatWeight(step)
+      : "";
+    lines += "- " + PRODUCT_NAMES[id].bm + ": " +
+      (qtyStr ? qtyStr + " (" + formatWeight(grams) + ")" : formatWeight(grams)) +
+      "\n";
   });
-  lines += "Ambil: " + dateStr + "\n";
+  lines += "Ambil: " + dateStr;
+  if (timeVal) lines += " pukul " + timeVal;
+  lines += "\n";
   lines += "Jumlah: " + formatRM(cartTotal());
 
   return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines);
