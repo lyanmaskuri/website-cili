@@ -121,7 +121,7 @@ function renderProducts() {
 
 // Kunci label gambar mengikut id produk (rujuk lang.js)
 function labelForProduct(id) {
-  const map = { "cili-padi": "imgCiliPadi", "cili-merah": "imgCiliMerah", "cili-hijau": "imgCiliHijau" };
+  const map = { "cili-padi-kampung": "imgCiliPadi", "cili-bara": "imgCiliMerah", "cili-padi-siam": "imgCiliHijau" };
   return map[id] || "imgCiliPadi";
 }
 
@@ -141,8 +141,17 @@ function cartCount() {
 
 function cartTotal() {
   return Object.entries(cart).reduce((sum, [id, grams]) => {
-    return sum + (CONFIG.pricePerUnit * grams / CONFIG.perGram);
+    return sum + (CONFIG.pricePerUnit * grams / CONFIG.unitKg);
   }, 0);
+}
+
+/* Papar berat: "500 g", tetapi "1 kg" bila sampai 1000 g */
+function formatWeight(grams) {
+  if (grams >= CONFIG.unitKg) {
+    const kg = grams / CONFIG.unitKg;
+    return (kg % 1 === 0 ? kg : kg.toFixed(1)) + " kg";
+  }
+  return grams + " g";
 }
 
 function addToCart(id) {
@@ -191,6 +200,11 @@ function renderCart() {
   const itemsBox = $("cartItems");
   if (!itemsBox) return;
   itemsBox.innerHTML = "";
+  // Buang item troli lama yang id produknya sudah tidak wujud
+  Object.keys(cart).forEach(id => {
+    if (!PRODUCT_NAMES[id]) delete cart[id];
+  });
+  saveCart();
   const ids = Object.keys(cart);
   const newCount = cartCount();
 
@@ -220,8 +234,8 @@ function renderCart() {
       info.className = "cart-item-info";
       info.innerHTML =
         '<div class="ci-name">' + PRODUCT_NAMES[id][currentLang] + "</div>" +
-        '<div class="ci-price">' + formatRM(CONFIG.pricePerUnit * grams / CONFIG.perGram) + "</div>" +
-        '<div class="ci-weight">' + grams + " g</div>";
+        '<div class="ci-price">' + formatRM(CONFIG.pricePerUnit * grams / CONFIG.unitKg) + "</div>" +
+        '<div class="ci-weight">' + formatWeight(grams) + "</div>";
 
       const controls = document.createElement("div");
       controls.className = "qty-controls";
@@ -232,7 +246,7 @@ function renderCart() {
       minus.addEventListener("click", () => changeQty(id, -1));
       const val = document.createElement("span");
       val.className = "qty-val";
-      val.textContent = grams + " g";
+      val.textContent = formatWeight(grams);
       const plus = document.createElement("button");
       plus.className = "qty-btn";
       plus.textContent = "+";
@@ -387,7 +401,7 @@ function buildWhatsAppLink() {
 
   let lines = "Assalamualaikum, saya " + nameVal + " nak order:\n";
   Object.entries(cart).forEach(([id, grams]) => {
-    lines += "- " + PRODUCT_NAMES[id].bm + " " + grams + " g\n";
+    lines += "- " + PRODUCT_NAMES[id].bm + " " + formatWeight(grams) + "\n";
   });
   lines += "Ambil: " + dateStr + "\n";
   lines += "Bayaran: " + paymentLabelBm() + "\n";

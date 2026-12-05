@@ -284,6 +284,13 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
 .panel-box h2 { font-size: 24px; margin-bottom: 14px; }
 
 .cart-empty { color: #6d6552; }
+.cart-note-text {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+  font-weight: 700;
+  color: var(--green);
+}
 .cart-item {
   display: flex;
   align-items: center;
@@ -374,6 +381,32 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
 }
 
 .grow-steps { padding: 30px 0 8px; }
+
+/* ================= CAMPURAN TANAH ================= */
+.soil-sec { padding: 30px 0 0; }
+.soil-sec h2 { font-size: 26px; margin-bottom: 8px; }
+.soil-intro { margin-bottom: 14px; color: #6d6552; }
+.soil-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) { .soil-grid { grid-template-columns: repeat(2, 1fr); } }
+.soil-item {
+  background: var(--panel);
+  border: 2px solid var(--text);
+  border-radius: 3px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.soil-pct {
+  font-family: "Young Serif", Georgia, serif;
+  font-size: 26px;
+  color: var(--green);
+}
+
 .grow-steps h2 { font-size: 26px; margin-bottom: 16px; }
 .steps-grid {
   display: grid;

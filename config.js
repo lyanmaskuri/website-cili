@@ -19,9 +19,12 @@ const CONFIG = {
   wazeLink: "https://waze.com/ul?q=Lot%202160%2C%20Jalan%20Aman%2C%20Kampung%20Baru%20Batu%2016%2C%2036300%20Sungai%20Sumun%2C%20Perak",
 
   /* ----- HARGA (RM) ----- */
-  // "per" ialah berat jualan. 100 bermaksud harga untuk setiap 100 gram.
-  pricePerUnit: 2.00,
-  perGram: 100,   // langkah troli: 100 g, 200 g, 300 g ...
+  // Harga bagi satu unit berat (unitKg = 1000 g / 1 kg).
+  // Contoh: RM 25.00 / kg. Troli menambah 100 g setiap tekan
+  // (perGram), jadi setiap 100 g = RM 2.50.
+  pricePerUnit: 25.00,
+  perGram: 100,     // langkah troli: 100 g setiap tekan
+  unitKg: 1000,     // harga dikira mengikut kg
 
   /* ----- CARA BAYARAN ----- */
   payment: {
@@ -42,25 +45,25 @@ const CONFIG = {
   /* ----- SENARAI CILI ----- */
   // id         : nama fail gambar tanpa .jpg (letak gambar dalam folder images/)
   // stock      : true  = ada stok,  false = habis stok (butang jadi disabled)
-  // category   : "padi", "merah" atau "hijau"  (guna untuk butang kategori)
+  // category   : "kampung", "bara" atau "siam"  (guna untuk butang kategori)
   products: [
     {
-      id: "cili-padi",
-      image: "cili-padi.jpg",     // gambar: images/cili-padi.jpg
+      id: "cili-padi-kampung",
+      image: "cili-kampung.jpg",   // gambar: images/cili-kampung.jpg
       stock: true,
-      category: "padi"
+      category: "kampung"
     },
     {
-      id: "cili-merah",
-      image: "cili-merah.jpg",    // gambar: images/cili-merah.jpg
+      id: "cili-bara",
+      image: "cili-bara.jpg",      // gambar: images/cili-bara.jpg
       stock: true,
-      category: "merah"
+      category: "bara"
     },
     {
-      id: "cili-hijau",
-      image: "cili-hijau.jpg",    // gambar: images/cili-hijau.jpg
+      id: "cili-padi-siam",
+      image: "cili-siam.jpg",      // gambar: images/cili-siam.jpg
       stock: true,
-      category: "hijau"
+      category: "siam"
     }
   ],
 
