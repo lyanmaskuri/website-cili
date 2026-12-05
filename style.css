@@ -1,19 +1,29 @@
 /* =========================================================
-   STYLE.CSS - Gaya "gerai kampung" untuk Cili Segar Abah
-   Tiada gradient, tiada bayang. Warna rata sahaja.
+   STYLE.CSS - Gaya kaca lut sinar (glassmorphism) untuk Cili Segar Abah
+   Latar gradien lembut; panel separa lutsinar dengan kesan kabut.
    ========================================================= */
 
 :root {
-  --page:  #fdf6ec;   /* latar halaman - krim lembut */
-  --text:  #2b2118;   /* warna teks - perang gelap, kontras tinggi */
-  --panel: #fffdf8;   /* latar panel/kad */
-  --red:   #c0392b;   /* merah utama - kontras 5.5:1 atas krim */
+  --page:  #f6f9f4;   /* warna asas latar (gradien di body) */
+  --text:  #26201a;   /* warna teks - gelap untuk kontras atas kaca */
+  --panel: rgba(255, 255, 255, 0.55);  /* kaca lut sinar */
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --red:   #c0392b;   /* merah utama */
   --price: #b03428;   /* merah harga */
-  --green: #1e7a46;   /* hijau - kontras baik atas krim */
-  --footer:#2b2118;   /* latar footer */
-  --line:  #e6dbc8;   /* garis nipis - selaras tema krim */
-  --soft:  #f7ecdb;   /* latar lembut untuk bahagian berselang */
-  --shadow: 0 2px 10px rgba(43, 33, 24, 0.08);
+  --green: #1e7a46;   /* hijau */
+  --footer:#26201a;   /* latar footer */
+  --line:  rgba(120, 90, 70, 0.18);    /* garis nipis lutsinar */
+  --soft:  rgba(255, 255, 255, 0.35);  /* latar lembut lutsinar */
+  --shadow: 0 8px 24px rgba(70, 40, 20, 0.10);
+  --blur: blur(14px);
+}
+
+/* Kelas kaca sepunya untuk semua panel */
+.glass, .card, .panel-box, .step-box, .soil-chart, .gallery-item, .map-frame {
+  background: var(--panel);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,7 +31,10 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--page);
+  /* gradien lembut: hijau daun -> krim -> merah jambu lembut, tetap cerah */
+  background:
+    linear-gradient(160deg, #dcedc8 0%, #f6eecf 45%, #f9ddd3 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: "Inter", Arial, sans-serif;
   font-size: 18px;
@@ -41,9 +54,11 @@ button, input, select { font-family: inherit; font-size: 17px; color: var(--text
   display: inline-block;
   min-height: 48px;
   padding: 12px 22px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: 12px;
-  background: var(--panel);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
   color: var(--text);
   font-weight: 700;
   cursor: pointer;
@@ -51,22 +66,22 @@ button, input, select { font-family: inherit; font-size: 17px; color: var(--text
   text-align: center;
   box-shadow: var(--shadow);
 }
-.btn:active { background: var(--page); }
+.btn:active { background: rgba(255,255,255,0.6); }
 .btn-red   { background: var(--red);   border-color: var(--red);   color: #fff; }
 .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
 .btn:disabled {
-  background: var(--line);
-  border-color: var(--line);
+  background: rgba(255,255,255,0.30);
+  border-color: rgba(255,255,255,0.35);
   color: #8a7d6b;
   cursor: not-allowed;
 }
 
 /* ================= HEADER ================= */
 header {
-  background: rgba(255, 253, 248, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--glass-border);
   box-shadow: 0 2px 12px rgba(43, 33, 24, 0.07);
   position: sticky;   /* kekal di atas walaupun halaman discroll */
   top: 0;
@@ -110,16 +125,16 @@ nav a {
   font-weight: 600;
   transition: background-color 0.15s, color 0.15s;
 }
-nav a:hover { background: var(--soft); color: var(--red); }
+nav a:hover { background: rgba(255,255,255,0.5); color: var(--red); }
 nav a.active {
   color: var(--red);
-  background: var(--soft);
+  background: rgba(255,255,255,0.5);
   border-bottom: 2px solid var(--red);
 }
 .lang-btn {
   margin-left: 6px;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.45);
   border-radius: 10px;
   min-height: 44px;
   padding: 8px 12px;
@@ -136,8 +151,8 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
     align-items: center;
     min-height: 44px;
     padding: 8px 14px;
-    border: 1px solid var(--line);
-    background: var(--panel);
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,0.45);
     border-radius: 10px;
     font-weight: 700;
     cursor: pointer;
@@ -149,8 +164,10 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
     top: 64px;
     left: 0;
     right: 0;
-    background: var(--panel);
-    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border-bottom: 1px solid var(--glass-border);
     box-shadow: 0 6px 16px rgba(43, 33, 24, 0.10);
     flex-direction: column;
     align-items: stretch;
@@ -237,8 +254,10 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
   max-width: 34em;
 }
 .hero .btn-cream {
-  background: #fffdf8;
-  border-color: #fffdf8;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-color: rgba(255,255,255,0.9);
   color: #8e2b20;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 }
@@ -290,8 +309,8 @@ section h2::before, .about-story h2::before {
   height: 100%;
   object-fit: cover;
   border-radius: 10px;
-  background: var(--page);
-  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.45);
+  border: 1px solid var(--glass-border);
 }
 .ph-box {
   width: 100%;
@@ -300,8 +319,8 @@ section h2::before, .about-story h2::before {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--page);
-  border: 1px dashed var(--line);
+  background: rgba(255,255,255,0.45);
+  border: 1px dashed var(--glass-border);
   border-radius: 10px;
   padding: 10px;
   font-size: 14px;
@@ -316,9 +335,11 @@ section h2::before, .about-story h2::before {
   max-width: 480px;
   min-height: 48px;
   padding: 12px 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: 12px;
-  background: var(--panel);
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
   box-shadow: var(--shadow);
 }
 .cat-row {
@@ -327,17 +348,6 @@ section h2::before, .about-story h2::before {
   gap: 8px;
   margin-top: 14px;
 }
-.cat-btn {
-  min-height: 44px;
-  padding: 8px 16px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.cat-btn.active { background: var(--text); color: var(--page); border-color: var(--text); }
-
 /* ================= KATALOG ================= */
 .catalogue { padding: 22px 0 8px; }
 .catalogue h2 { font-size: 26px; margin-bottom: 16px; }
@@ -350,8 +360,6 @@ section h2::before, .about-story h2::before {
 @media (max-width: 600px) { .grid-cards { grid-template-columns: 1fr; } }
 
 .card {
-  background: var(--panel);
-  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px;
   box-shadow: var(--shadow);
@@ -388,8 +396,6 @@ section h2::before, .about-story h2::before {
 @media (max-width: 900px) { .cart-location { grid-template-columns: 1fr; } }
 
 .panel-box {
-  background: var(--panel);
-  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 20px;
   box-shadow: var(--shadow);
@@ -421,8 +427,8 @@ section h2::before, .about-story h2::before {
 .qty-btn {
   min-width: 40px;
   min-height: 44px;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.45);
   border-radius: 10px;
   font-weight: 700;
   cursor: pointer;
@@ -430,7 +436,9 @@ section h2::before, .about-story h2::before {
 .qty-val { min-width: 60px; text-align: center; font-weight: 700; }
 .ci-remove {
   border: 1px solid var(--red);
-  background: var(--panel);
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
   color: var(--red);
   border-radius: 10px;
   min-height: 44px;
@@ -459,9 +467,9 @@ section h2::before, .about-story h2::before {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: 10px;
-  background: #fff;
+  background: rgba(255,255,255,0.6);
 }
 .cart-note { color: var(--red); font-weight: 700; padding: 10px 0; }
 .cart-note.ok { color: var(--green); }
@@ -507,8 +515,6 @@ section h2::before, .about-story h2::before {
 .soil-sec h2 { font-size: 26px; margin-bottom: 8px; }
 .soil-intro { margin-bottom: 16px; color: #6b7280; }
 .soil-chart {
-  background: var(--panel);
-  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 18px;
   box-shadow: var(--shadow);
@@ -563,8 +569,6 @@ section h2::before, .about-story h2::before {
 }
 @media (max-width: 900px) { .steps-grid { grid-template-columns: 1fr; } }
 .step-box {
-  background: var(--panel);
-  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 18px;
   box-shadow: var(--shadow);
@@ -592,8 +596,6 @@ section h2::before, .about-story h2::before {
 }
 @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
 .gallery-item {
-  border: 1px solid var(--line);
-  background: var(--panel);
   border-radius: 14px;
   padding: 6px;
   box-shadow: var(--shadow);
@@ -616,17 +618,18 @@ section h2::before, .about-story h2::before {
 }
 
 /* Kad katalog: terangkat sikit + garis jadi merah bila dilalui */
-.card { transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; }
-.card:hover { transform: translateY(-4px); border-color: var(--red); box-shadow: 0 8px 22px rgba(43, 33, 24, 0.14); }
+.card { transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s, background 0.18s; }
+.card:hover { transform: translateY(-4px); border-color: var(--red); background: rgba(255,255,255,0.75); box-shadow: 0 8px 22px rgba(43, 33, 24, 0.14); }
 .card:hover .photo, .card:hover .ph-box { border-color: var(--red); }
 .card .photo, .card .ph-box { transition: border-color 0.15s; }
 
 /* Butang: beri maklum balas jelas (sesuai semua umur) */
-.btn:hover:not(:disabled), .cat-btn:hover, .qty-btn:hover, .lang-btn:hover, .menu-toggle:hover {
-  background: var(--soft);
+.btn:hover:not(:disabled), .cat-btn:hover, .lang-btn:hover, .menu-toggle:hover {
+  background: rgba(255,255,255,0.75);
   border-color: var(--red);
   color: var(--text);
 }
+.qty-btn:hover { background: rgba(255,255,255,0.75); border-color: var(--red); color: var(--text); }
 .btn-red:hover:not(:disabled) { background: #a93226; border-color: #a93226; color: #fff; }
 .btn-green:hover:not(:disabled) { background: #17603a; border-color: #17603a; color: #fff; }
 .btn:active:not(:disabled), .cat-btn:active, .qty-btn:active { transform: scale(0.97); }
@@ -669,7 +672,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* Baris troli: sedikit gerak bila dilalui */
 .cart-item { transition: background-color 0.15s; }
-.cart-item:hover { background: var(--page); }
+.cart-item:hover { background: rgba(255,255,255,0.35); }
 
 /* Pautan nav: garis bawah merah menyusul */
 nav a { border-bottom: 2px solid transparent; }
@@ -726,7 +729,7 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
 
 /* Baris carta campuran tanah: label bertukar merah bila dilalui */
 .soil-row { transition: background-color 0.2s; }
-.soil-row:hover { background: var(--page); }
+.soil-row:hover { background: rgba(255,255,255,0.30); }
 .soil-row:hover .soil-label { color: var(--red); }
 .soil-label { transition: color 0.2s; }
 
@@ -763,8 +766,10 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
   bottom: 18px;
   min-width: 48px;
   min-height: 48px;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
   color: var(--text);
   border-radius: 10px;
   font-size: 20px;
@@ -781,7 +786,7 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
   pointer-events: auto;
   transform: translateY(0);
 }
-#toTop:hover { background: var(--text); color: var(--page); }
+#toTop:hover { background: rgba(255,255,255,0.85); color: var(--red); }
 
 /* Search: garis bawah bertukar merah bila fokus */
 .search-input { transition: border-color 0.2s; }
@@ -795,7 +800,7 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
 
 /* ================= FOOTER ================= */
 footer {
-  background: linear-gradient(180deg, #2b2118, #1d160f);
+  background: linear-gradient(180deg, rgba(38, 32, 26, 0.96), rgba(29, 22, 15, 0.96));
   color: #e8ddd0;
   padding: 30px 0;
   font-size: 15px;
