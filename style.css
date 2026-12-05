@@ -63,9 +63,11 @@ button, input, select { font-family: inherit; font-size: 17px; color: var(--text
 
 /* ================= HEADER ================= */
 header {
-  background: var(--panel);
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 1px 8px rgba(43, 33, 24, 0.06);
+  box-shadow: 0 2px 12px rgba(43, 33, 24, 0.07);
   position: sticky;   /* kekal di atas walaupun halaman discroll */
   top: 0;
   z-index: 40;
@@ -75,7 +77,7 @@ header {
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;        /* header tidak berbalut dua baris */
-  min-height: 64px;
+  min-height: 68px;
   gap: 10px;
 }
 .brand {
@@ -86,27 +88,32 @@ header {
   color: var(--text);
   white-space: nowrap;
 }
-.brand svg { width: 30px; height: 30px; flex: 0 0 auto; }
+.brand svg { width: 32px; height: 32px; flex: 0 0 auto; transition: transform 0.25s; }
+.brand:hover svg { transform: rotate(-12deg) scale(1.08); }
 .brand-name {
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-weight: 800;
   font-size: 20px;
   white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 nav { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 nav a {
-  padding: 9px 12px;
+  padding: 9px 14px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   text-decoration: none;
   color: var(--text);
   border-radius: 10px;
-  font-weight: 700;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s;
 }
-nav a:hover { background: var(--page); }
+nav a:hover { background: var(--soft); color: var(--red); }
 nav a.active {
   color: var(--red);
+  background: var(--soft);
   border-bottom: 2px solid var(--red);
 }
 .lang-btn {
@@ -194,6 +201,8 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
     linear-gradient(135deg, #1e7a46 0%, #17603a 60%, #124a2e 100%);
 }
 .hero > .wrap { position: relative; z-index: 1; }
+.hero h1 { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18); }
+.hero p { color: rgba(255, 255, 255, 0.92); }
 
 .hero-grid {
   display: flex;
@@ -259,6 +268,22 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
   .hero h1 { font-size: 28px; }
 }
 
+/* Tajuk seksyen: garis kecil merah di atas untuk identiti */
+section h2 {
+  position: relative;
+  padding-top: 10px;
+}
+section h2::before, .about-story h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--red);
+}
+
 /* ================= KOTAK GAMBAR / PELEKAT ================= */
 .photo {
   width: 100%;
@@ -288,12 +313,13 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
 .shop-tools { padding: 28px 0 6px; }
 .search-input {
   width: 100%;
-  max-width: 420px;
-  min-height: 44px;
-  padding: 10px 14px;
+  max-width: 480px;
+  min-height: 48px;
+  padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--panel);
+  box-shadow: var(--shadow);
 }
 .cat-row {
   display: flex;
@@ -332,9 +358,17 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
   display: flex;
   flex-direction: column;
 }
-.card .ph-wrap { aspect-ratio: 4 / 3; margin-bottom: 12px; }
-.card h3 { font-size: 20px; margin-bottom: 4px; }
-.card .price { color: var(--price); font-weight: 700; margin-bottom: 12px; }
+.card .ph-wrap { aspect-ratio: 4 / 3; margin-bottom: 12px; overflow: hidden; border-radius: 10px; }
+.card h3 { font-size: 20px; margin-bottom: 8px; }
+.card .price {
+  color: #fff;
+  background: var(--red);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
 .card .btn { margin-top: auto; }
 
 .no-result {
@@ -407,9 +441,12 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
 .cart-total {
   display: flex;
   justify-content: space-between;
-  font-size: 19px;
-  font-weight: 700;
-  padding: 14px 0;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 16px 0;
+  border-top: 2px dashed var(--line);
+  margin-top: 6px;
 }
 .cart-total .total-val { color: var(--price); }
 
@@ -451,7 +488,11 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
   flex: 0 0 44%;
   aspect-ratio: 4 / 3;
   min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(43, 33, 24, 0.16);
 }
+.about-story .photo-wrap .photo { border-radius: 0; border: none; height: 100%; }
 .about-story .story-text { flex: 1 1 56%; min-width: 0; }
 .about-story h2 { font-size: 26px; margin-bottom: 12px; }
 @media (max-width: 768px) {
@@ -494,12 +535,13 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
 .soil-fill {
   height: 100%;
   width: 0;                                  /* mula kosong */
+  border-radius: 999px;
   transition: width 0.8s ease-out 0.15s;     /* mengisi bila bahagian muncul */
 }
 /* Bila bahagian dapat kelas .visible (dari animasi scroll), bar mengisi */
 .soil-sec.visible .soil-fill { width: var(--w); }
-.fill-green { background: var(--green); }
-.fill-red   { background: var(--red); }
+.fill-green { background: linear-gradient(90deg, #1e7a46, #17603a); }
+.fill-red   { background: linear-gradient(90deg, #c0392b, #a93226); }
 .fill-sand  { background: #c2a35c; }
 .soil-pct {
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
@@ -552,11 +594,19 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
 .gallery-item {
   border: 1px solid var(--line);
   background: var(--panel);
-  border-radius: 10px;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-.gallery-item .ph-wrap { aspect-ratio: 4 / 3; }
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(43, 33, 24, 0.16);
+}
+.gallery-item .ph-wrap { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
 
-.order-cta { padding: 30px 0 44px; text-align: center; }
+.order-cta { padding: 44px 0 56px; text-align: center; }
+.order-cta .btn { min-height: 52px; padding: 14px 34px; font-size: 18px; }
 
 /* ================= SENTUHAN INTERAKTIF ================= */
 
@@ -745,10 +795,11 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
 
 /* ================= FOOTER ================= */
 footer {
-  background: var(--footer);
-  color: #e5e7eb;
-  padding: 22px 0;
+  background: linear-gradient(180deg, #2b2118, #1d160f);
+  color: #e8ddd0;
+  padding: 30px 0;
   font-size: 15px;
+  border-top: 4px solid var(--red);
 }
 
 
