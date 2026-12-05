@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cili Segar Ayah - Tentang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M20 6 C19 3, 22 2, 24 3 C23 4, 23 5, 21 6 Z" fill="#1f5c38"/>
+        <path d="M21 7 L24 3" stroke="#1f5c38" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 8 C27 9, 26 20, 16 27 C8 27, 6 18, 10 12 C13 9, 16 8, 20 8 Z" fill="#8f1712"/>
+      </svg>
+      <span class="brand-name" data-lang="siteName">Cili Segar Ayah</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav"><span data-lang="menuBtn">Menu</span></button>
+    <nav class="desktop-nav" id="desktopNav">
+      <a href="index.html" data-lang="navShop">Utama</a>
+      <a href="tentang.html" class="active" data-lang="navAbout">Tentang</a>
+      <button class="lang-btn" id="langBtnDesktop">EN</button>
+    </nav>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html" data-lang="navShop">Utama</a>
+    <a href="tentang.html" class="active" data-lang="navAbout">Tentang</a>
+    <button class="lang-btn" id="langBtnMobile">EN</button>
+  </nav>
+</header>
+
+<section class="hero green">
+  <div class="wrap">
+    <h1 data-lang="aboutHeroTitle">Kebun cili kami di Kg Baru Batu 16</h1>
+    <p data-lang="aboutHeroText">Kenali kebun dan cili yang ayah tanam.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <section class="about-story">
+      <div class="photo-wrap ph-wrap" id="dadPhoto" data-key="dadStory" data-label="imgAyahSiram"></div>
+      <div class="story-text">
+        <h2 data-lang="storyTitle">Cerita ayah</h2>
+        <p data-lang="storyText">Ayah mula tanam cili di belakang rumah lebih sepuluh tahun lalu.</p>
+      </div>
+    </section>
+
+    <section class="grow-steps">
+      <h2 data-lang="growTitle">Cara tanam dan jaga pokok cili</h2>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <h3 data-lang="step1Title">Semai</h3>
+          <p data-lang="step1Text"></p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <h3 data-lang="step2Title">Jaga</h3>
+          <p data-lang="step2Text"></p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <h3 data-lang="step3Title">Petik</h3>
+          <p data-lang="step3Text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-sec">
+      <h2 data-lang="galleryTitle">Galeri</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <div class="order-cta">
+      <a class="btn btn-red" href="index.html" data-lang="orderNowBtn">Order cili sekarang</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" data-lang="footer">Cili Segar Ayah · Telefon: 011-6950 0686</div>
+</footer>
+
+<script src="config.js"></script>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+

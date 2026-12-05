@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cili Segar Ayah - Kedai Cili Kg Baru Batu 16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M20 6 C19 3, 22 2, 24 3 C23 4, 23 5, 21 6 Z" fill="#1f5c38"/>
+        <path d="M21 7 L24 3" stroke="#1f5c38" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 8 C27 9, 26 20, 16 27 C8 27, 6 18, 10 12 C13 9, 16 8, 20 8 Z" fill="#8f1712"/>
+      </svg>
+      <span class="brand-name" data-lang="siteName">Cili Segar Ayah</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav"><span data-lang="menuBtn">Menu</span></button>
+    <nav class="desktop-nav" id="desktopNav">
+      <a href="tentang.html" data-lang="navAbout">Tentang</a>
+      <a href="#katalog" data-lang="navCatalogue">Katalog</a>
+      <a href="#lokasi" data-lang="navLocation">Lokasi</a>
+      <a href="#troli" data-lang="navCart">Troli (<span id="cartCountDesktop">0</span>)</a>
+      <button class="lang-btn" id="langBtnDesktop">EN</button>
+    </nav>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="tentang.html" data-lang="navAbout">Tentang</a>
+    <a href="#katalog" data-lang="navCatalogue">Katalog</a>
+    <a href="#lokasi" data-lang="navLocation">Lokasi</a>
+    <a href="#troli" data-lang="navCart">Troli (<span id="cartCountMobile">0</span>)</a>
+    <button class="lang-btn" id="langBtnMobile">EN</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 data-lang="heroTitle">Cili Segar dari Kg Baru Batu 16</h1>
+      <p data-lang="heroText">Pilih cili anda, masuk troli, dan order terus di WhatsApp.</p>
+      <a class="btn btn-cream" href="#katalog" data-lang="heroBtn">Lihat katalog</a>
+    </div>
+    <div class="hero-img">
+      <div class="ph-wrap" id="heroPhoto" data-key="heroFarm" data-label="imgAyahSiram" style="aspect-ratio:4/3;"></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <div class="shop-tools">
+      <input type="search" class="search-input" id="searchInput" data-lang-ph="searchPlaceholder" placeholder="Cari cili..." aria-label="Cari cili">
+      <div class="cat-row" id="catRow">
+        <button class="cat-btn active" data-cat="all" data-lang="catAll">Semua</button>
+        <button class="cat-btn" data-cat="padi" data-lang="catPadi">Padi</button>
+        <button class="cat-btn" data-cat="merah" data-lang="catMerah">Merah</button>
+        <button class="cat-btn" data-cat="hijau" data-lang="catHijau">Hijau</button>
+      </div>
+    </div>
+
+    <section class="catalogue" id="katalog">
+      <h2 data-lang="catalogueTitle">Katalog cili</h2>
+      <div class="grid-cards" id="productGrid"></div>
+      <p class="no-result" id="noResult" data-lang="noResults" hidden>Tiada cili dijumpai.</p>
+    </section>
+
+    <section class="cart-location">
+      <div class="panel-box" id="troli">
+        <h2 data-lang="cartTitle">Troli anda</h2>
+        <p class="cart-empty" id="cartEmpty" data-lang="cartEmpty">Troli masih kosong.</p>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotalRow" hidden>
+          <span data-lang="total">Jumlah</span>
+          <span class="total-val" id="cartTotal">RM 0.00</span>
+        </div>
+        <div class="cart-form">
+          <label for="custName" data-lang="cartName">Nama</label>
+          <input type="text" id="custName" data-lang-ph="cartNamePlaceholder" placeholder="Nama anda" autocomplete="name">
+          <label for="pickupDate" data-lang="cartDate">Tarikh ambil</label>
+          <input type="date" id="pickupDate">
+          <div class="pay-sec">
+            <h3 data-lang="paymentTitle">Cara bayaran</h3>
+            <div id="payOptions"></div>
+            <div id="payDetail" class="pay-detail"></div>
+          </div>
+          <p class="cart-note" id="cartNote" hidden></p>
+          <button class="btn btn-green" id="orderBtn" data-lang="orderBtn" hidden>Order di WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="panel-box" id="lokasi">
+        <h2 data-lang="locationTitle">Lokasi rumah</h2>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=Lot+2160,+Jalan+Aman,+Kampung+Baru+Batu+16,+36300+Sungai+Sumun,+Perak&output=embed" width="100%" height="260" style="border:0" loading="lazy" title="Lokasi rumah"></iframe>
+        </div>
+        <p class="address" id="addressText">Lot 2160, Jalan Aman, Kampung Baru Batu 16, 36300 Sungai Sumun, Hilir Perak, Perak</p>
+        <div class="map-btns">
+          <a class="btn" id="mapsBtn" target="_blank" rel="noopener" data-lang="mapsBtn">Google Maps</a>
+          <a class="btn" id="wazeBtn" target="_blank" rel="noopener" data-lang="wazeBtn">Waze</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" data-lang="footer">Cili Segar Ayah · Telefon: 011-6950 0686</div>
+</footer>
+
+<script src="config.js"></script>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
