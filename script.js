@@ -339,6 +339,45 @@ function renderSinglePhotos() {
   }
 }
 
+/* ---------- ANIMASI SCROLL + BUTANG KE ATAS ---------- */
+function initScrollFx() {
+  // Bahagian utama muncul perlahan bila masuk skrin
+  const secs = document.querySelectorAll("main section, .order-cta");
+  secs.forEach(s => s.classList.add("reveal"));
+  // Bahagian yang sudah berada dalam skrin semasa buka - terus papar
+  secs.forEach(s => {
+    if (s.getBoundingClientRect().top < window.innerHeight) {
+      s.classList.add("visible");
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    secs.forEach(s => io.observe(s));
+  } else {
+    // Pelayan lama: terus papar tanpa animasi
+    secs.forEach(s => s.classList.add("visible"));
+  }
+
+  // Butang ke atas - muncul selepas scroll jauh ke bawah
+  const top = document.createElement("button");
+  top.id = "toTop";
+  top.textContent = "↑";
+  top.setAttribute("aria-label", currentLang === "bm" ? "Kembali ke atas" : "Back to top");
+  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(top);
+  window.addEventListener("scroll", () => {
+    top.classList.toggle("show", window.scrollY > 500);
+  }, { passive: true });
+}
+
 /* ---------- ULANGAN (INIT) ---------- */
 function init() {
   applyLanguage();
@@ -412,6 +451,7 @@ function init() {
   renderCart();
   renderGallery();
   renderSinglePhotos();
+  initScrollFx();
 }
 
 document.addEventListener("DOMContentLoaded", init);

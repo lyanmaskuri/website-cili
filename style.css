@@ -382,30 +382,56 @@ nav.mobile-nav { display: none; } /* menu dropdown hanya muncul di skrin kecil *
 
 .grow-steps { padding: 30px 0 8px; }
 
-/* ================= CAMPURAN TANAH ================= */
+/* ================= CAMPURAN TANAH (CARTA BAR) ================= */
 .soil-sec { padding: 30px 0 0; }
 .soil-sec h2 { font-size: 26px; margin-bottom: 8px; }
-.soil-intro { margin-bottom: 14px; color: #6d6552; }
-.soil-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-@media (max-width: 900px) { .soil-grid { grid-template-columns: repeat(2, 1fr); } }
-.soil-item {
+.soil-intro { margin-bottom: 16px; color: #6d6552; }
+.soil-chart {
   background: var(--panel);
   border: 2px solid var(--text);
   border-radius: 3px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  padding: 18px;
 }
+.soil-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 56px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+@media (max-width: 600px) {
+  .soil-row { grid-template-columns: 1fr 56px; }
+  .soil-label { grid-column: 1 / -1; font-weight: 700; }
+}
+.soil-label { font-weight: 700; }
+.soil-track {
+  background: var(--page);
+  border: 2px solid var(--text);
+  border-radius: 3px;
+  height: 26px;
+  overflow: hidden;
+}
+.soil-fill {
+  height: 100%;
+  width: 0;                                  /* mula kosong */
+  transition: width 0.8s ease-out 0.15s;     /* mengisi bila bahagian muncul */
+}
+/* Bila bahagian dapat kelas .visible (dari animasi scroll), bar mengisi */
+.soil-sec.visible .soil-fill { width: var(--w); }
+.fill-green { background: var(--green); }
+.fill-red   { background: var(--red); }
+.fill-sand  { background: #c2a35c; }
 .soil-pct {
   font-family: "Young Serif", Georgia, serif;
-  font-size: 26px;
+  font-size: 20px;
   color: var(--green);
+  text-align: right;
 }
+/* Fallback: jika pengguna matikan animasi, bar terus penuh */
+@media (prefers-reduced-motion: reduce) {
+  .soil-fill { width: var(--w) !important; transition: none !important; }
+}
+
 
 .grow-steps h2 { font-size: 26px; margin-bottom: 16px; }
 .steps-grid {
@@ -521,6 +547,119 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
 /* Hormat tetapan pelayan "kurangkan gerakan" */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* ================= ANIMASI & INTERAKTIVITI ================= */
+
+/* Hero: teks masuk dari kiri, gambar dari kanan bila halaman dibuka */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.hero-text { animation: slideInLeft 0.5s ease-out both; }
+.hero-img  { animation: slideInRight 0.5s ease-out both; }
+.hero.green .hero-text { animation: slideInLeft 0.5s ease-out both; }
+
+/* Bahagian muncul perlahan bila discroll (dikawal script.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kad katalog: muncul satu persatu (kelewatan bertingkat) */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card { animation: cardIn 0.4s ease-out both; }
+.card:nth-child(2) { animation-delay: 0.08s; }
+.card:nth-child(3) { animation-delay: 0.16s; }
+
+/* Galeri: gambar zum sikit bila dilalui */
+.gallery-item { overflow: hidden; }
+.gallery-item .photo {
+  transition: transform 0.3s ease;
+}
+.gallery-item:hover .photo { transform: scale(1.05); }
+.gallery-item .ph-box { transition: transform 0.3s ease; }
+.gallery-item:hover .ph-box { transform: scale(1.03); }
+
+/* Baris carta campuran tanah: label bertukar merah bila dilalui */
+.soil-row { transition: background-color 0.2s; }
+.soil-row:hover { background: var(--page); }
+.soil-row:hover .soil-label { color: var(--red); }
+.soil-label { transition: color 0.2s; }
+
+/* Langkah cara tanam: nombor berputar masuk bila muncul */
+.step-num { transition: transform 0.3s; }
+.step-box:hover .step-num { transform: rotate(-8deg) scale(1.1); }
+.step-box { transition: transform 0.2s, border-color 0.2s; }
+.step-box:hover { transform: translateY(-3px); border-color: var(--green); }
+
+/* Nombor troli berdenyut bila bertambah (tambahan kepada cartBump) */
+@keyframes cartPulse {
+  0% { color: var(--text); }
+  40% { color: var(--red); }
+  100% { color: var(--text); }
+}
+.cart-bump { animation: cartBump 0.35s, cartPulse 0.6s; }
+
+/* Butang kategori: garis bawah merah menyusul */
+.cat-btn { position: relative; }
+.cat-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 3px;
+  background: var(--red);
+}
+
+/* Butang ke atas: muncul selepas scroll */
+#toTop {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px solid var(--text);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 3px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s, background-color 0.15s;
+  transform: translateY(8px);
+  z-index: 60;
+}
+#toTop.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+#toTop:hover { background: var(--text); color: var(--page); }
+
+/* Search: garis bawah bertukar merah bila fokus */
+.search-input { transition: border-color 0.2s; }
+.search-input:focus { border-color: var(--red); outline: none; }
+
+/* Hormat tetapan "kurangkan gerakan" - semua animasi dimatikan */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }
 
 /* ================= FOOTER ================= */
