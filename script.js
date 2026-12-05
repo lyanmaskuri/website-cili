@@ -430,6 +430,8 @@ function init() {
     dateInput.min = iso;
     dateInput.addEventListener("change", updateOrderButton);
   }
+  const timeInput = $("pickupTime");
+  if (timeInput) timeInput.addEventListener("change", updateOrderButton);
   const nameInput = $("custName");
   if (nameInput) nameInput.addEventListener("input", updateOrderButton);
 
