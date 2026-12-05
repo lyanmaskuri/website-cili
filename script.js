@@ -68,7 +68,6 @@ function toggleLang() {
   if (typeof renderProducts === "function") renderProducts();
   if (typeof renderCart === "function") renderCart();
   if (typeof renderGallery === "function") renderGallery();
-  if (typeof renderPayment === "function") renderPayment();
 }
 
 /* ---------- KATALOG ---------- */
@@ -295,103 +294,6 @@ function updateOrderButton() {
   note.hidden = true;
 }
 
-/* ---------- CARA BAYARAN ---------- */
-const PAY_KEY = "csa_pay";
-let payChoice = localStorage.getItem(PAY_KEY) || "";
-
-function payMethods() {
-  const p = CONFIG.payment;
-  const list = [];
-  if (p.qrEnabled) list.push({ id: "qr", labelKey: "payQR", noteKey: "payQrNote" });
-  if (p.transferEnabled) list.push({ id: "transfer", labelKey: "payTransfer", noteKey: "payTransferNote" });
-  if (p.codEnabled) list.push({ id: "cod", labelKey: "payCOD", noteKey: "payCodNote" });
-  return list;
-}
-
-function renderPayment() {
-  const opts = $("payOptions");
-  if (!opts) return;
-  const list = payMethods();
-  opts.innerHTML = "";
-
-  // Jika pilihan tersimpan sudah tiada dalam senarai, pilih yang pertama
-  if (list.length && !list.some(m => m.id === payChoice)) {
-    payChoice = list[0].id;
-    localStorage.setItem(PAY_KEY, payChoice);
-  }
-
-  list.forEach(m => {
-    const lab = document.createElement("label");
-    lab.className = "pay-opt" + (m.id === payChoice ? " selected" : "");
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "payMethod";
-    radio.value = m.id;
-    radio.checked = m.id === payChoice;
-    radio.addEventListener("change", () => {
-      payChoice = m.id;
-      localStorage.setItem(PAY_KEY, payChoice);
-      renderPayment();
-    });
-    const span = document.createElement("span");
-    span.textContent = TEXT[currentLang][m.labelKey];
-    lab.appendChild(radio);
-    lab.appendChild(span);
-    opts.appendChild(lab);
-  });
-
-  renderPayDetail();
-}
-
-function renderPayDetail() {
-  const box = $("payDetail");
-  if (!box) return;
-  box.innerHTML = "";
-  const t = TEXT[currentLang];
-  const p = CONFIG.payment;
-
-  const note = document.createElement("p");
-  note.className = "pay-note";
-  if (payChoice === "qr") {
-    note.textContent = t.payQrNote;
-    box.appendChild(note);
-    // Gambar QR - jika fail tiada, pelekat berlabel dipaparkan
-    const wrap = document.createElement("div");
-    wrap.className = "qr-img-wrap";
-    wrap.appendChild(makePhoto(p.qrImage, "payQR", ""));
-    box.appendChild(wrap);
-  } else if (payChoice === "transfer") {
-    note.textContent = t.payTransferNote;
-    box.appendChild(note);
-    const row = document.createElement("div");
-    row.className = "acc-row";
-    const num = document.createElement("span");
-    num.className = "acc-num";
-    num.textContent = p.bankName + " · " + p.bankAccount + " (" + p.accountName + ")";
-    const btn = document.createElement("button");
-    btn.className = "copy-btn";
-    btn.textContent = t.copyAccount;
-    btn.addEventListener("click", () => {
-      const plain = p.bankAccount.replace(/\s/g, "");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(plain).then(() => showToast(t.copiedToast), () => {});
-      }
-      showToast(t.copiedToast);
-    });
-    row.appendChild(num);
-    row.appendChild(btn);
-    box.appendChild(row);
-  } else if (payChoice === "cod") {
-    note.textContent = t.payCodNote;
-    box.appendChild(note);
-  }
-}
-
-function paymentLabelBm() {
-  const map = { qr: "QR DuitNow", transfer: "Transfer bank", cod: "Tunai masa ambil (COD)" };
-  return map[payChoice] || "-";
-}
-
 function buildWhatsAppLink() {
   // Mesej WhatsApp sentiasa dalam Bahasa Melayu
   const dateVal = $("pickupDate").value; // format YYYY-MM-DD
@@ -404,7 +306,6 @@ function buildWhatsAppLink() {
     lines += "- " + PRODUCT_NAMES[id].bm + " " + formatWeight(grams) + "\n";
   });
   lines += "Ambil: " + dateStr + "\n";
-  lines += "Bayaran: " + paymentLabelBm() + "\n";
   lines += "Jumlah: " + formatRM(cartTotal());
 
   return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines);
@@ -510,7 +411,6 @@ function init() {
   renderProducts();
   renderCart();
   renderGallery();
-  renderPayment();
   renderSinglePhotos();
 }
 

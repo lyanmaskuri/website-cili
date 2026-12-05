@@ -26,22 +26,6 @@ const CONFIG = {
   perGram: 100,     // langkah troli: 100 g setiap tekan
   unitKg: 1000,     // harga dikira mengikut kg
 
-  /* ----- CARA BAYARAN ----- */
-  payment: {
-    // Tukar true/false untuk buka atau tutup cara bayaran
-    qrEnabled: true,        // QR DuitNow - letak gambar QR dalam images/
-    transferEnabled: true,  // Transfer bank
-    codEnabled: true,       // Bayar tunai masa ambil (COD)
-
-    // Gambar QR dalam folder images/ (contoh: gambar QR DuitNow anda)
-    qrImage: "qr-duitnow.jpg",
-
-    // Maklumat akaun bank untuk transfer (tukar ikut akaun sebenar)
-    bankName: "Maybank",
-    bankAccount: "1622 3891 005431",
-    accountName: "Cili Segar Ayah"
-  },
-
   /* ----- SENARAI CILI ----- */
   // id         : nama fail gambar tanpa .jpg (letak gambar dalam folder images/)
   // stock      : true  = ada stok,  false = habis stok (butang jadi disabled)

@@ -523,60 +523,6 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
   * { transition: none !important; animation: none !important; }
 }
 
-/* ================= CARA BAYARAN ================= */
-.pay-sec {
-  border-top: 1px solid var(--line);
-  margin-top: 14px;
-  padding-top: 12px;
-}
-.pay-sec h3 { font-size: 18px; margin-bottom: 8px; }
-.pay-opt,
-.cart-form .pay-opt,
-.cart-form label.pay-opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 8px 10px;
-  border: 2px solid var(--text);
-  border-radius: 3px;
-  background: var(--panel);
-  cursor: pointer;
-  margin-bottom: 8px;
-  transition: background-color 0.15s, border-color 0.15s;
-}
-.pay-opt:hover { background: var(--page); }
-.pay-opt input[type="radio"] { width: 20px; height: 20px; accent-color: var(--green); }
-.pay-opt.selected { border-color: var(--green); background: #eef3ea; font-weight: 700; }
-.pay-detail {
-  background: var(--page);
-  border: 2px dashed var(--text);
-  border-radius: 3px;
-  padding: 12px;
-  font-size: 15px;
-  margin-bottom: 10px;
-}
-.pay-detail .qr-img-wrap { width: 200px; margin: 0 auto 8px; }
-.pay-detail .acc-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.pay-detail .acc-num { font-weight: 700; overflow-wrap: anywhere; }
-.copy-btn {
-  min-height: 40px;
-  padding: 6px 14px;
-  border: 2px solid var(--text);
-  background: var(--panel);
-  border-radius: 3px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
-}
-.copy-btn:hover { background: var(--text); color: var(--page); }
-
 /* ================= FOOTER ================= */
 footer {
   background: var(--footer);
