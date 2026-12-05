@@ -672,9 +672,6 @@ nav a:hover { border-bottom-color: var(--red); background: transparent; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* Bahagian berselang: latar lembut supaya mata rehat */
-.soft-sec { background: var(--soft); }
-
 /* ================= FOOTER ================= */
 footer {
   background: var(--footer);
