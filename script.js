@@ -51,8 +51,8 @@ function applyLanguage() {
     if (t[key] !== undefined) el.setAttribute("placeholder", t[key]);
   });
   document.title = currentLang === "bm"
-    ? "Cili Segar Ayah - Kedai Cili Kg Baru Batu 16"
-    : "Cili Segar Ayah - Chili Shop Kg Baru Batu 16";
+    ? "Cili Segar Abah - Kedai Cili Kg Baru Batu 16"
+    : "Cili Segar Abah - Chili Shop Kg Baru Batu 16";
   // Butang bahasa menunjukkan bahasa seterusnya
   const next = currentLang === "bm" ? "EN" : "BM";
   ["langBtnDesktop", "langBtnMobile"].forEach(id => {
@@ -325,7 +325,7 @@ function renderGallery() {
   });
 }
 
-/* ---------- GAMBAR HERO / CERITA AYAH ---------- */
+/* ---------- GAMBAR HERO / CERITA ABAH ---------- */
 function renderSinglePhotos() {
   const hero = $("heroPhoto");
   if (hero) {

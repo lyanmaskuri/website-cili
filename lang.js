@@ -6,14 +6,14 @@
 const TEXT = {
   bm: {
     /* ----- UMUM / HEADER ----- */
-    siteName: "Cili Segar Ayah",
+    siteName: "Cili Segar Abah",
     navShop: "Utama",
     navAbout: "Tentang",
     navCatalogue: "Katalog",
     navLocation: "Lokasi",
     navCart: "Troli",
     menuBtn: "Menu",
-    footer: "Cili Segar Ayah · Telefon: 011-6950 0686",
+    footer: "Cili Segar Abah · Telefon: 011-6950 0686",
     logoTitle: "L logo cili",
 
     /* ----- HALAMAN UTAMA ----- */
@@ -53,11 +53,11 @@ const TEXT = {
 
     /* ----- HALAMAN TENTANG ----- */
     aboutHeroTitle: "Kebun cili kami di Kg Baru Batu 16",
-    aboutHeroText: "Kenali kebun dan cili yang ayah tanam.",
-    storyTitle: "Cerita ayah",
-    storyText: "Ayah mula menanam cili pada Mei 2026. Sehingga Disember 2026, sudah ada 200 pokok cili.",
+    aboutHeroText: "Kenali kebun dan cili yang abah tanam.",
+    storyTitle: "Cerita abah",
+    storyText: "Abah mula menanam cili pada Mei 2026. Sehingga Disember 2026, sudah ada 200 pokok cili.",
     soilTitle: "Campuran tanah",
-    soilIntro: "Resipi tanah yang ayah guna untuk setiap polibag:",
+    soilIntro: "Resipi tanah yang abah guna untuk setiap polibag:",
     soilCocopit: "Cocopit",
     soilTanahMerah: "Tanah merah",
     soilBaja: "Baja organik",
@@ -78,22 +78,22 @@ const TEXT = {
     imgCiliHijau: "Cili Padi Siam",
     imgSemai: "Anak benih cili",
     imgBerbuah: "Pokok berbuah",
-    imgAyahSiram: "Ayah menyiram pokok",
-    imgAyahPetik: "Ayah memetik cili",
+    imgAyahSiram: "Abah menyiram pokok",
+    imgAyahPetik: "Abah memetik cili",
     imgCiliDipetik: "Cili baru dipetik",
     imgCiliBungkus: "Cili dibungkus"
   },
 
   en: {
     /* ----- GENERAL / HEADER ----- */
-    siteName: "Cili Segar Ayah",
+    siteName: "Cili Segar Abah",
     navShop: "Home",
     navAbout: "About",
     navCatalogue: "Catalogue",
     navLocation: "Location",
     navCart: "Cart",
     menuBtn: "Menu",
-    footer: "Cili Segar Ayah · Phone: 011-6950 0686",
+    footer: "Cili Segar Abah · Phone: 011-6950 0686",
     logoTitle: "Chili logo",
 
     /* ----- SHOP PAGE ----- */

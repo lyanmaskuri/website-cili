@@ -1,5 +1,5 @@
 /* =========================================================
-   CONFIG.JS - Fail tetapan untuk "Cili Segar Ayah"
+   CONFIG.JS - Fail tetapan untuk "Cili Segar Abah"
    Edit nombor, harga dan nama fail gambar di sini sahaja.
    Anda TIDAK perlu ubah lang.js atau script.js.
    ========================================================= */
@@ -60,8 +60,8 @@ const CONFIG = {
     gallery: [
       "semai.jpg",                  // anak benih
       "berbuah.jpg",                // pokok berbuah
-      "ayah-siram.jpg",             // ayah menyiram
-      "ayah-petik.jpg",             // ayah memetik
+      "ayah-siram.jpg",             // abah menyiram
+      "ayah-petik.jpg",             // abah memetik
       "cili-baru-dipetik.jpg",      // cili baru dipetik
       "cili-dibungkus.jpg"          // cili sudah dibungkus
     ]
