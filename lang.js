@@ -53,11 +53,11 @@ const TEXT = {
 
     /* ----- HALAMAN TENTANG ----- */
     aboutHeroTitle: "Kebun cili kami di Kg Baru Batu 16",
-    aboutHeroText: "Kenali kebun dan cili yang abah tanam.",
-    storyTitle: "Cerita abah",
-    storyText: "Abah mula menanam cili pada Mei 2026. Sehingga Disember 2026, sudah ada 200 pokok cili.",
+    aboutHeroText: "Kenali kebun kami dan cerita di sebalik setiap pokok cili.",
+    storyTitle: "Cerita di sebalik kebun ini",
+    storyText: "Kebun ini bermula pada Mei 2026 dengan semaian kecil di belakang rumah. Disemai dengan sabar, disiram dengan rajin, dan disuburkan dengan baja organik — kini ia telah membesar menjadi 200 pokok cili yang sihat. Setiap pokok dijaga sepenuh hati supaya hasilnya segar dan berkualiti apabila sampai ke tangan anda.",
     soilTitle: "Campuran tanah",
-    soilIntro: "Resipi tanah yang abah guna untuk setiap polibag:",
+    soilIntro: "Resipi tanah yang digunakan untuk setiap polibag:",
     soilCocopit: "Cocopit",
     soilTanahMerah: "Tanah merah",
     soilBaja: "Baja organik",
@@ -78,8 +78,8 @@ const TEXT = {
     imgCiliHijau: "Cili Padi Siam",
     imgSemai: "Anak benih cili",
     imgBerbuah: "Pokok berbuah",
-    imgAyahSiram: "Abah menyiram pokok",
-    imgAyahPetik: "Abah memetik cili",
+    imgAyahSiram: "Menyiram pokok setiap petang",
+    imgAyahPetik: "Memetik cili",
     imgCiliDipetik: "Cili baru dipetik",
     imgCiliBungkus: "Cili dibungkus"
   },
@@ -133,11 +133,11 @@ const TEXT = {
 
     /* ----- ABOUT PAGE ----- */
     aboutHeroTitle: "Our chili farm in Kg Baru Batu 16",
-    aboutHeroText: "Get to know the farm and the chili dad grows.",
-    storyTitle: "Dad's story",
-    storyText: "Dad started growing chili in May 2026. By December 2026, there were already 200 chili plants.",
+    aboutHeroText: "Get to know our farm and the story behind every chili plant.",
+    storyTitle: "The story behind this farm",
+    storyText: "This farm began in May 2026 as a small seedling patch behind the house. Sown with patience, watered daily, and nourished with organic fertiliser — it has since grown into 200 healthy chili plants. Every plant is cared for wholeheartedly, so the harvest stays fresh and of the best quality when it reaches you.",
     soilTitle: "Soil mix",
-    soilIntro: "The soil recipe dad uses for every polybag:",
+    soilIntro: "The soil recipe used for every polybag:",
     soilCocopit: "Cocopit",
     soilTanahMerah: "Red soil",
     soilBaja: "Organic fertiliser",
@@ -158,8 +158,8 @@ const TEXT = {
     imgCiliHijau: "Siam Chili Padi",
     imgSemai: "Chili seedlings",
     imgBerbuah: "Fruiting plants",
-    imgAyahSiram: "Dad watering plants",
-    imgAyahPetik: "Dad picking chili",
+    imgAyahSiram: "Watering the plants each evening",
+    imgAyahPetik: "Picking chili",
     imgCiliDipetik: "Freshly picked chili",
     imgCiliBungkus: "Packed chili"
   }
