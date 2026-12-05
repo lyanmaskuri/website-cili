@@ -348,6 +348,24 @@ section h2::before, .about-story h2::before {
   gap: 8px;
   margin-top: 14px;
 }
+.cat-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.cat-btn.active {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+  box-shadow: none;
+}
 /* ================= KATALOG ================= */
 .catalogue { padding: 22px 0 8px; }
 .catalogue h2 { font-size: 26px; margin-bottom: 16px; }
