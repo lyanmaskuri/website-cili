@@ -500,6 +500,18 @@ section h2::before, .about-story h2::before {
   border-radius: 10px;
   background: rgba(255,255,255,0.6);
 }
+
+/* Tarikh + masa ambil: satu baris padat, tidak terlalu panjang */
+.pickup-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .pickup-row { grid-template-columns: 1fr; }
+}
+.pickup-field { min-width: 0; }
+.pickup-field input { padding: 9px 10px; }
 .cart-note { color: var(--red); font-weight: 700; padding: 10px 0; }
 .cart-note.ok { color: var(--green); }
 #orderBtn { width: 100%; margin-top: 6px; }
