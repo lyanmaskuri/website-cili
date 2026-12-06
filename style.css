@@ -19,7 +19,34 @@
 }
 
 /* Kelas kaca sepunya untuk semua panel */
-.glass, .card, .panel-box, .step-box, .soil-chart, .gallery-item, .map-frame {
+.glass, .card, .panel-box, .step-box, .soil-chart, .gallery-item, /* Gambar rumah dengan lencana "Kami di sini" */
+.location-photo {
+  position: relative;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.location-photo .photo {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+}
+.here-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--red);
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(43, 33, 24, 0.25);
+  font-size: 15px;
+}
+
+.map-frame {
   background: var(--panel);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
@@ -490,6 +517,33 @@ section h2::before, .about-story h2::before {
 .cart-note { color: var(--red); font-weight: 700; padding: 10px 0; }
 .cart-note.ok { color: var(--green); }
 #orderBtn { width: 100%; margin-top: 6px; }
+
+/* Gambar rumah dengan lencana "Kami di sini" */
+.location-photo {
+  position: relative;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.location-photo .photo {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--glass-border);
+}
+.here-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--red);
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(43, 33, 24, 0.25);
+  font-size: 15px;
+}
 
 .map-frame {
   border: 1px solid var(--line);
