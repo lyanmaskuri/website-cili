@@ -79,7 +79,7 @@ const TEXT = {
     imgCiliHijau: "Cili Padi Siam",
     imgSemai: "Anak benih cili",
     imgBerbuah: "Pokok berbuah",
-    imgAyahSiram: "Menyiram pokok setiap petang",
+    imgAyahSiram: "Di kebun cili kami",
     imgAyahPetik: "Memetik cili",
     imgCiliDipetik: "Cili baru dipetik",
     imgCiliBungkus: "Cili dibungkus"
@@ -160,7 +160,7 @@ const TEXT = {
     imgCiliHijau: "Siam Chili Padi",
     imgSemai: "Chili seedlings",
     imgBerbuah: "Fruiting plants",
-    imgAyahSiram: "Watering the plants each evening",
+    imgAyahSiram: "At our chili farm",
     imgAyahPetik: "Picking chili",
     imgCiliDipetik: "Freshly picked chili",
     imgCiliBungkus: "Packed chili"
