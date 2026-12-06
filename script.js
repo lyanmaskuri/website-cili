@@ -67,7 +67,6 @@ function toggleLang() {
   applyLanguage();
   if (typeof renderProducts === "function") renderProducts();
   if (typeof renderCart === "function") renderCart();
-  if (typeof renderGallery === "function") renderGallery();
 }
 
 /* ---------- KATALOG ---------- */
@@ -323,20 +322,6 @@ function buildWhatsAppLink() {
   return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines);
 }
 
-/* ---------- GALERI (halaman Tentang) ---------- */
-function renderGallery() {
-  const grid = $("galleryGrid");
-  if (!grid) return;
-  grid.innerHTML = "";
-  const labels = ["imgSemai", "imgBerbuah", "imgAyahSiram", "imgAyahPetik", "imgCiliDipetik", "imgCiliBungkus"];
-  CONFIG.photos.gallery.forEach((file, i) => {
-    const item = document.createElement("div");
-    item.className = "gallery-item";
-    item.appendChild(makePhoto(file, labels[i] || "imgCiliDipetik", "ph-wrap"));
-    grid.appendChild(item);
-  });
-}
-
 /* ---------- GAMBAR HERO / CERITA ABAH ---------- */
 function renderSinglePhotos() {
   const hero = $("heroPhoto");
@@ -463,8 +448,7 @@ function init() {
 
   renderProducts();
   renderCart();
-  renderGallery();
-  renderSinglePhotos();
+    renderSinglePhotos();
   initScrollFx();
 }
 
