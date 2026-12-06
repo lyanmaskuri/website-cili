@@ -31,20 +31,6 @@
   object-fit: cover;
   border: 1px solid var(--glass-border);
 }
-.here-badge {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  color: var(--red);
-  font-weight: 800;
-  padding: 6px 14px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(43, 33, 24, 0.25);
-  font-size: 15px;
-}
 
 .map-frame {
   background: var(--panel);
@@ -529,20 +515,6 @@ section h2::before, .about-story h2::before {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border: 1px solid var(--glass-border);
-}
-.here-badge {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  color: var(--red);
-  font-weight: 800;
-  padding: 6px 14px;
-  border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(43, 33, 24, 0.25);
-  font-size: 15px;
 }
 
 .map-frame {

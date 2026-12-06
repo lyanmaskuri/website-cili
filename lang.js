@@ -48,7 +48,6 @@ const TEXT = {
 
     /* ----- LOKASI ----- */
     locationTitle: "Lokasi rumah",
-    weAreHere: "Kami di sini!",
     mapsBtn: "Google Maps",
     wazeBtn: "Waze",
     mapTitle: "Lokasi rumah",
@@ -130,7 +129,6 @@ const TEXT = {
 
     /* ----- LOCATION ----- */
     locationTitle: "Home location",
-    weAreHere: "We are here!",
     mapsBtn: "Google Maps",
     wazeBtn: "Waze",
     mapTitle: "Home location",
